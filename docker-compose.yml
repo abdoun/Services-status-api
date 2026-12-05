@@ -9,6 +9,7 @@ services:
       - PORT=5050
       - NODE_OPTIONS=--max-old-space-size=48
       - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}
+      - CONTAINERS=${CONTAINERS}
     ports:
       - "8093:5050"   # Change 8093 to whatever host port you prefer
     volumes:

@@ -5,6 +5,12 @@ const app = express();
 const docker = new Docker({ socketPath: '/var/run/docker.sock' });
 const PORT = 5050;
 
+// Comma-separated container names to show. Empty/unset means show all containers.
+const visibleContainers = (process.env.CONTAINERS || '')
+  .split(',')
+  .map(name => name.trim())
+  .filter(Boolean);
+
 // Enable CORS for the allowed frontends only (comma-separated URLs, or * to allow all)
 const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || '*')
   .split(',')
@@ -50,6 +56,7 @@ app.get('/api/containers', async (req, res) => {
         state: c.State,   // e.g., 'running', 'exited'
         status: c.Status  // e.g., 'Up 3 hours', 'Exited (0) 2 days ago'
       }))
+      .filter(c => visibleContainers.length === 0 || visibleContainers.includes(c.name))
       .sort((a, b) => a.name.localeCompare(b.name));
 
     res.json(formatted);

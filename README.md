@@ -113,6 +113,7 @@ docker compose up -d --build
 ```
 
 - `PORT` — the service currently listens on a hardcoded port `5050` in `server.js`. The `PORT` variable in the Dockerfile/Compose file is set to `5050` to match; if you change one, change the other (and the port mapping in `docker-compose.yml`).
+- `CONTAINERS` — comma-separated container names to show (e.g. `CONTAINERS=nginx,postgres`). Leave unset/empty to show all containers.
 - Docker socket path — hardcoded as `/var/run/docker.sock` in `server.js`.
 - Memory — the Compose service is capped at `96m` (`mem_limit`) with a `32m` soft reservation. `NODE_OPTIONS=--max-old-space-size=48` keeps Node's heap below the cap, leaving room for runtime overhead. For a plain `docker run`, the equivalent flags are shown above. If you raise/lower the cap, adjust both values together, then recreate the container with `docker compose up -d`.
 
