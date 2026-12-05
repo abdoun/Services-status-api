@@ -1,0 +1,25 @@
+{
+  "name": "services-status-api",
+  "version": "1.0.0",
+  "description": "Grabbing Docker containers status",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdoun/Services-status-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/abdoun/Services-status-api/issues"
+  },
+  "homepage": "https://github.com/abdoun/Services-status-api#readme",
+  "dependencies": {
+    "dockerode": "^5.0.1",
+    "express": "^5.3.0"
+  }
+}

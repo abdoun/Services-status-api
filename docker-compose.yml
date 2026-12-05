@@ -1,0 +1,15 @@
+services:
+  docker-status:
+    build: .
+    container_name: services-status-api
+    restart: unless-stopped
+    mem_limit: 64m
+    mem_reservation: 16m
+    environment:
+      - PORT=5050
+      - NODE_OPTIONS=--max-old-space-size=48
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}
+    ports:
+      - "8093:5050"   # Change 8093 to whatever host port you prefer
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
